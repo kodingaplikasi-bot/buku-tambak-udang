@@ -1,0 +1,6 @@
+{
+  "name": "Buku Tambak Udang",
+  "description": "Aplikasi catatan tambak udang harian, keuangan, dan panen offline untuk petambak di Ujung Kulon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

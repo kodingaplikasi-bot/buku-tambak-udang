@@ -1,0 +1,2522 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a2e4d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Buku Tambak Udang</title>
+  <meta name="description" content="Aplikasi catatan tambak udang harian, keuangan, dan panen offline untuk petambak di Ujung Kulon." />
+  <meta property="og:title" content="Buku Tambak Udang" />
+  <meta property="og:description" content="Aplikasi catatan tambak udang harian, keuangan, dan panen offline untuk petambak di Ujung Kulon." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --navy: #0a2e4d;
+      --navy-dark: #07223a;
+      --navy-light: #134673;
+      --ocean: #0284c7;
+      --ocean-hover: #0369a1;
+      --sky: #e0f2fe;
+      --sky-soft: #f0f9ff;
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --border: #d8e4f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 2px 10px rgba(10, 46, 77, 0.06);
+      --top-h: 48px;
+      --nav-h: 52px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior-y: contain;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+      user-select: none;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--ocean);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top App Bar (Native Play Store feel) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--top-h);
+      background: var(--navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      padding-top: env(safe-area-inset-top, 0px);
+      box-shadow: 0 2px 8px rgba(7, 34, 58, 0.22);
+    }
+
+    .topbar-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .desktop-nav-btn {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .desktop-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .desktop-nav-btn.active {
+      background: var(--ocean);
+      color: #ffffff;
+    }
+
+    .topbar-action {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .topbar-action:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Content Area */
+    .main-wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 16px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tab-panel { animation: none; }
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .section-meta {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Grid Layouts */
+    .pond-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pond-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+
+    .pond-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pond-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .pond-sub {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Clear Status Label (Color + Icon + Text, not pill soup) */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-SEHAT {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-WASPADA {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .status-KRITIS {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    /* Prominent Auto DOC & Phase Banner */
+    .doc-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: #f4f9fd;
+      border: 1px solid #d5e6f5;
+    }
+
+    .doc-big {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .doc-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .fase-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .fase-awal {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    .fase-tengah {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .fase-panen {
+      background: #ffedd5;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding: 12px 0;
+      border-top: 1px solid #e8f0f7;
+      border-bottom: 1px solid #e8f0f7;
+    }
+
+    .metric-cell {
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .pond-water-line {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pond-actions {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    /* Big Wet-Hand Friendly Buttons */
+    .btn {
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 17px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: transform 110ms ease, background-color 140ms ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 15px;
+      border-radius: 12px;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(10, 46, 77, 0.22);
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-light);
+    }
+
+    .btn-blue {
+      background: var(--ocean);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.26);
+    }
+
+    .btn-blue:hover {
+      background: var(--ocean-hover);
+    }
+
+    .btn-green {
+      background: var(--wa);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.26);
+    }
+
+    .btn-green:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-soft {
+      background: var(--sky-soft);
+      color: var(--navy);
+      border: 1px solid #bae6fd;
+    }
+
+    .btn-soft:hover {
+      background: var(--sky);
+    }
+
+    .btn-danger-soft {
+      background: #fff1f2;
+      color: var(--red);
+      border: 1px solid #fecdd3;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      background: #f8fbfe;
+      border: 2px solid #cbd9e8;
+      border-radius: var(--radius-md);
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--ocean);
+      background: #ffffff;
+    }
+
+    .input::placeholder {
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .input-danger {
+      border-color: var(--red) !important;
+      background: #fef2f2 !important;
+      color: var(--red-dark) !important;
+    }
+
+    /* Segmented Big Touch Toggles */
+    .seg-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .seg-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .seg-btn {
+      min-height: 54px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid #cbd9e8;
+      background: #f8fbfe;
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 140ms ease;
+    }
+
+    .seg-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(10, 46, 77, 0.22);
+    }
+
+    .seg-btn.active-habis {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .seg-btn.active-sisa {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    .seg-btn.active-sehat {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .seg-btn.active-waspada {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    .seg-btn.active-kritis {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    /* Pond Selector Strip in Harian / Panen */
+    .pond-pick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 164px;
+      overflow-y: auto;
+      padding: 2px 0;
+    }
+
+    .pond-pick-btn {
+      min-height: 50px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #cbd9e8;
+      background: #ffffff;
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 700;
+      flex: 1 1 auto;
+      min-width: 105px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pond-pick-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    /* DO < 4 CRITICAL DANGER BANNER */
+    .do-danger-alert {
+      display: none;
+      background: var(--red);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.35);
+      border: 2px solid #7f1d1d;
+    }
+
+    .do-danger-alert.visible {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      animation: alertPop 180ms ease-out;
+    }
+
+    @keyframes alertPop {
+      from { transform: scale(0.97); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .do-danger-title {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 0 0 4px;
+      letter-spacing: 0.01em;
+    }
+
+    .do-danger-desc {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fef2f2;
+    }
+
+    /* Profit Result Box */
+    .profit-box {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: var(--green-bg);
+      border: 2px solid var(--green-border);
+      text-align: left;
+    }
+
+    .profit-box.loss {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    .profit-kicker {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .profit-box.loss .profit-kicker {
+      color: var(--red);
+    }
+
+    .profit-amount {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1.15;
+      margin: 0 0 14px;
+      word-break: break-word;
+    }
+
+    .profit-box.loss .profit-amount {
+      color: var(--red);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(21, 128, 61, 0.25);
+    }
+
+    .profit-box.loss .breakdown-list {
+      border-top-color: rgba(220, 38, 38, 0.25);
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Size Price Cards */
+    .size-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .size-card {
+      border: 2px solid var(--border);
+      background: #f8fbfe;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .size-card.selected {
+      border-color: var(--ocean);
+      background: var(--sky-soft);
+    }
+
+    .size-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .size-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .size-price-input {
+      width: 155px;
+      min-height: 48px;
+      padding: 8px 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      background: #ffffff;
+      border: 2px solid #cbd9e8;
+      border-radius: 10px;
+      text-align: right;
+    }
+
+    /* History Rows */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .log-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2ecf5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .log-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .log-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .log-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .log-stats {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    /* Bottom Navigation Bar (5 Tabs, Thumb-Zone Friendly) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(10, 46, 77, 0.08);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 50px;
+      padding: 0 2px;
+      color: #64748b;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      position: relative;
+      transition: color 140ms ease;
+    }
+
+    .nav-item.active {
+      color: var(--navy);
+    }
+
+    .nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      background: var(--ocean);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      background: var(--sky);
+      color: var(--navy);
+    }
+
+    .nav-icon-wrap {
+      width: 42px;
+      height: 24px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 140ms ease;
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(7, 34, 58, 0.56);
+      backdrop-filter: blur(3px);
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 24px 24px 0 0;
+      padding: 12px 18px 24px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+      animation: sheetUp 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(32px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 44px;
+      height: 5px;
+      background: #cbd5e1;
+      border-radius: 99px;
+      margin: 0 auto 14px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      background: var(--navy-dark);
+      color: #ffffff;
+      padding: 13px 20px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Desktop Expansion */
+    @media (min-width: 768px) {
+      .pond-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .two-col {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+      .sheet {
+        border-radius: 22px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pond-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .desktop-nav {
+        display: flex;
+      }
+      .bottom-nav {
+        display: none;
+      }
+      .main-wrap {
+        padding: 24px 20px 48px;
+      }
+      .toast {
+        bottom: 24px;
+      }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .wa-preview {
+      background: #f8fbfe;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--text);
+      white-space: pre-line;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP APP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 16c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+            <path d="M2 20c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+            <path d="M7 11c0-3.5 2.5-6 6.5-6 2.5 0 4.5 1 5.5 2.5-1.5.5-3 1.5-4 3.5H7z"/>
+            <circle cx="15" cy="7.5" r="0.8" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Buku Tambak Udang</span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Menu Utama">
+        <button class="desktop-nav-btn active" data-tab="tambak" onclick="switchTab('tambak')">TAMBAK</button>
+        <button class="desktop-nav-btn" data-tab="harian" onclick="switchTab('harian')">HARIAN</button>
+        <button class="desktop-nav-btn" data-tab="duit" onclick="switchTab('duit')">DUIT</button>
+        <button class="desktop-nav-btn" data-tab="panen" onclick="switchTab('panen')">PANEN</button>
+        <button class="desktop-nav-btn" data-tab="pengaturan" onclick="switchTab('pengaturan')">PENGATURAN</button>
+      </nav>
+
+      <button class="topbar-action" onclick="openPondModal()" aria-label="Tambah Tambak Baru">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Tambak</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+
+    <!-- ==================== 1. TAB TAMBAK ==================== -->
+    <section id="tab-tambak" class="tab-panel active" aria-labelledby="title-tambak">
+      <div class="section-head" style="margin-bottom:12px;">
+        <div>
+          <h1 id="title-tambak" class="section-title">Daftar Tambak</h1>
+          <p id="tambak-summary" class="section-meta tabular">0 Petak Aktif</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-blue btn-block" onclick="openPondModal()" style="margin-bottom:14px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>+ TAMBAH TAMBAK BARU</span>
+      </button>
+
+      <div id="tambak-search-wrap" style="display:none;margin-bottom:14px;">
+        <input id="tambak-search" class="input" type="search" placeholder="Cari nama tambak (contoh: A10, A15)..." oninput="renderPonds()" />
+      </div>
+
+      <div id="pond-list" class="pond-grid"></div>
+    </section>
+
+    <!-- ==================== 2. TAB HARIAN ==================== -->
+    <section id="tab-harian" class="tab-panel" aria-labelledby="title-harian">
+      <div class="section-head">
+        <div>
+          <h1 id="title-harian" class="section-title">Catatan Harian</h1>
+          <p class="section-meta">Pakan, anco, kualitas air, dan kematian harian</p>
+        </div>
+      </div>
+
+      <!-- AMARAN MERAH BESAR BILA DO < 4 -->
+      <div id="do-danger-alert" class="do-danger-alert" role="alert" aria-live="assertive">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <div>
+          <h2 class="do-danger-title">BAHAYA! HIDUPKAN KINCIR!</h2>
+          <p class="do-danger-desc">Oksigen terlarut (DO) di bawah 4,0 mg/L. Segera nyalakan kincir dan cek aerasi tambak sekarang.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <form id="harian-form" class="form-grid" onsubmit="saveDailyLog(event)">
+            <div class="field">
+              <label for="harian-pond-select">Pilih Tambak</label>
+              <select id="harian-pond-select" class="input" onchange="selectHarianPond(this.value)" style="margin-bottom:6px;"></select>
+              <div id="harian-pond-picker" class="pond-pick-list"></div>
+            </div>
+
+            <div class="field">
+              <label for="inp-pakan">Pakan (KG)</label>
+              <input id="inp-pakan" class="input tabular" type="number" step="0.1" min="0" inputmode="decimal" placeholder="Contoh: 18.5" required />
+            </div>
+
+            <div class="field">
+              <label>Cek Anco</label>
+              <div class="seg-grid-2">
+                <button type="button" id="btn-anco-habis" class="seg-btn active-habis" onclick="setAnco('Habis')">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>HABIS</span>
+                </button>
+                <button type="button" id="btn-anco-sisa" class="seg-btn" onclick="setAnco('Sisa')">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span>SISA</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="inp-do">DO (mg/L)</label>
+                <input id="inp-do" class="input tabular" type="number" step="0.1" min="0" max="20" inputmode="decimal" placeholder="5.5" oninput="checkDoAlert()" required />
+              </div>
+              <div class="field">
+                <label for="inp-ph">pH Air</label>
+                <input id="inp-ph" class="input tabular" type="number" step="0.1" min="0" max="14" inputmode="decimal" placeholder="7.8" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="inp-suhu">Suhu (°C)</label>
+                <input id="inp-suhu" class="input tabular" type="number" step="0.1" min="10" max="45" inputmode="decimal" placeholder="29.0" />
+              </div>
+              <div class="field">
+                <label for="inp-kematian">Kematian (ekor)</label>
+                <input id="inp-kematian" class="input tabular" type="number" step="1" min="0" inputmode="numeric" placeholder="0" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-blue btn-block">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>SIMPAN</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+            <h2 id="harian-history-title" style="margin:0;font-size:19px;font-weight:800;color:var(--navy);">Riwayat Harian</h2>
+            <span id="log-count" class="section-meta tabular" style="margin:0;">0 catatan</span>
+          </div>
+          <div id="harian-history" class="log-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TAB DUIT ==================== -->
+    <section id="tab-duit" class="tab-panel" aria-labelledby="title-duit">
+      <div class="section-head">
+        <div>
+          <h1 id="title-duit" class="section-title">Hitung Duit & Untung</h1>
+          <p class="section-meta">Modal benih, pakan, obat, dan hasil penjualan panen</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <form id="duit-form" class="form-grid" onsubmit="calculateProfit(event)">
+            <div class="field">
+              <label for="inp-modal-benih">Modal Benih (Rp)</label>
+              <input id="inp-modal-benih" class="input tabular" type="number" min="0" step="any" inputmode="numeric" placeholder="0" />
+            </div>
+
+            <div class="field">
+              <label for="inp-modal-pakan">Modal Pakan (Rp)</label>
+              <input id="inp-modal-pakan" class="input tabular" type="number" min="0" step="any" inputmode="numeric" placeholder="0" />
+            </div>
+
+            <div class="field">
+              <label for="inp-modal-ubat">Modal Ubat / Vitamin (Rp)</label>
+              <input id="inp-modal-ubat" class="input tabular" type="number" min="0" step="any" inputmode="numeric" placeholder="0" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="inp-hasil-kg">Hasil Panen (KG)</label>
+                <input id="inp-hasil-kg" class="input tabular" type="number" min="0" step="any" inputmode="decimal" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="inp-harga-kg">Harga Jual / KG (Rp)</label>
+                <input id="inp-harga-kg" class="input tabular" type="number" min="0" step="any" inputmode="numeric" placeholder="0" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-navy btn-block">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="8.01" y2="10"/><line x1="12" y1="10" x2="12.01" y2="10"/><line x1="16" y1="10" x2="16.01" y2="10"/><line x1="8" y1="14" x2="8.01" y2="14"/><line x1="12" y1="14" x2="12.01" y2="14"/><line x1="16" y1="14" x2="16.01" y2="14"/><line x1="8" y1="18" x2="12" y2="18"/><line x1="16" y1="18" x2="16.01" y2="18"/></svg>
+              <span>KIRA UNTUNG</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="form-grid">
+          <div id="profit-result" class="profit-box">
+            <div id="profit-kicker" class="profit-kicker">UNTUNG BERSIH</div>
+            <div id="profit-amount" class="profit-amount tabular">Rp 0</div>
+            <div class="breakdown-list tabular">
+              <div class="breakdown-row">
+                <span>Total Pendapatan</span>
+                <strong id="res-pendapatan">Rp 0</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Total Modal</span>
+                <strong id="res-modal">Rp 0</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Margin Keuntungan</span>
+                <strong id="res-margin">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 8px;font-size:18px;font-weight:800;color:var(--navy);">Rincian Modal</h2>
+            <div class="breakdown-list tabular" style="border-top:none;padding-top:4px;">
+              <div class="breakdown-row">
+                <span>Modal Benih</span>
+                <strong id="det-benih">Rp 0</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Modal Pakan</span>
+                <strong id="det-pakan">Rp 0</strong>
+              </div>
+              <div class="breakdown-row">
+                <span>Modal Ubat</span>
+                <strong id="det-ubat">Rp 0</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TAB PANEN ==================== -->
+    <section id="tab-panen" class="tab-panel" aria-labelledby="title-panen">
+      <div class="section-head">
+        <div>
+          <h1 id="title-panen" class="section-title">Jadwal & Jual Panen</h1>
+          <p class="section-meta">Anggaran tarikh panen dan harga udang hari ini</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="form-grid">
+          <div class="card form-grid">
+            <div class="field">
+              <label for="inp-panen-date">Anggaran Tarikh Panen</label>
+              <input id="inp-panen-date" class="input tabular" type="date" onchange="savePanenState()" />
+              <span id="panen-countdown" class="field-hint tabular">Pilih tanggal rencana panen</span>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="inp-panen-pond">Tambak</label>
+                <select id="inp-panen-pond" class="input" onchange="savePanenState()"></select>
+              </div>
+              <div class="field">
+                <label for="inp-panen-est-kg">Estimasi Tonase (KG)</label>
+                <input id="inp-panen-est-kg" class="input tabular" type="number" min="0" step="any" inputmode="decimal" placeholder="0" oninput="savePanenState()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-grid">
+            <div>
+              <h2 style="margin:0 0 4px;font-size:19px;font-weight:800;color:var(--navy);">Harga Udang Hari Ini (Rp/KG)</h2>
+              <p class="section-meta" style="margin:0;">Ketuk kartu untuk memilih size utama jualan</p>
+            </div>
+
+            <div class="size-grid">
+              <div id="size-card-100" class="size-card" onclick="selectSize('100')">
+                <div>
+                  <div class="size-title">Size 100</div>
+                  <div class="size-sub">100 ekor / kg · Panen parsial</div>
+                </div>
+                <input id="price-100" class="size-price-input tabular" type="number" min="0" step="500" inputmode="numeric" placeholder="0" onclick="event.stopPropagation()" oninput="savePanenState()" aria-label="Harga Size 100" />
+              </div>
+
+              <div id="size-card-70" class="size-card selected" onclick="selectSize('70')">
+                <div>
+                  <div class="size-title">Size 70</div>
+                  <div class="size-sub">70 ekor / kg · Ukuran standar</div>
+                </div>
+                <input id="price-70" class="size-price-input tabular" type="number" min="0" step="500" inputmode="numeric" placeholder="0" onclick="event.stopPropagation()" oninput="savePanenState()" aria-label="Harga Size 70" />
+              </div>
+
+              <div id="size-card-50" class="size-card" onclick="selectSize('50')">
+                <div>
+                  <div class="size-title">Size 50</div>
+                  <div class="size-sub">50 ekor / kg · Ukuran jumbo</div>
+                </div>
+                <input id="price-50" class="size-price-input tabular" type="number" min="0" step="500" inputmode="numeric" placeholder="0" onclick="event.stopPropagation()" oninput="savePanenState()" aria-label="Harga Size 50" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card form-grid">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:19px;font-weight:800;color:var(--navy);">Kirim Penawaran ke WhatsApp</h2>
+            <p class="section-meta" style="margin:0;">Estimasi nilai panen: <strong id="panen-est-total" class="tabular" style="color:var(--green);">Rp 0</strong></p>
+          </div>
+
+          <div id="panen-wa-target-box" style="background:#f8fbfe;border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:var(--text-muted);">Nombor WhatsApp Tujuan</div>
+              <div id="panen-wa-display" class="tabular" style="font-size:17px;font-weight:800;color:var(--navy);">Belum diisi</div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="switchTab('pengaturan')">Ubah</button>
+          </div>
+
+          <div id="panen-wa-warning" class="do-danger-alert" role="alert" style="margin-bottom:0;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <div style="flex:1;">
+              <div style="font-size:16px;font-weight:800;line-height:1.3;">Sila isi nombor WhatsApp dulu di menu Pengaturan</div>
+              <button type="button" onclick="switchTab('pengaturan')" style="margin-top:10px;min-height:42px;padding:8px 14px;border-radius:10px;background:#ffffff;color:var(--red-dark);font-size:14px;font-weight:800;">Buka Pengaturan</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Pratinjau Pesan WhatsApp</label>
+            <div id="wa-preview" class="wa-preview"></div>
+          </div>
+
+          <button type="button" class="btn btn-green btn-block" onclick="sellViaWhatsApp()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.31-1.95 1.39-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4.01.57.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.32.02.52-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.08.13.08.73-.16 1.41z"/>
+            </svg>
+            <span>JUAL VIA WHATSAPP</span>
+          </button>
+
+          <button type="button" class="btn btn-soft btn-sm btn-block" onclick="copyWaMessage()">
+            <span>Salin Teks Penawaran</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. TAB PENGATURAN ==================== -->
+    <section id="tab-pengaturan" class="tab-panel" aria-labelledby="title-pengaturan">
+      <div class="section-head">
+        <div>
+          <h1 id="title-pengaturan" class="section-title">Pengaturan</h1>
+          <p class="section-meta">Profil petambak dan nombor WhatsApp tersimpan kekal di HP</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <form id="pengaturan-form" class="form-grid" onsubmit="saveSettings(event)">
+            <div class="field">
+              <label for="set-nama-petambak">Nama Petambak</label>
+              <input id="set-nama-petambak" class="input" type="text" placeholder="Contoh: Pak Hendra" />
+            </div>
+
+            <div class="field">
+              <label for="set-wa-saya">Nombor WhatsApp Saya</label>
+              <input id="set-wa-saya" class="input tabular" type="tel" inputmode="tel" placeholder="Contoh: 628123456789" />
+              <span class="field-hint">Tulis kod negara tanpa tanda +, contoh: 628123456789</span>
+            </div>
+
+            <div class="field">
+              <label for="set-nama-tambak">Nama Tambak</label>
+              <input id="set-nama-tambak" class="input" type="text" placeholder="Contoh: Tambak Ujung Kulon" />
+            </div>
+
+            <div class="field">
+              <label for="set-nama-pembeli">Nama Pembeli</label>
+              <input id="set-nama-pembeli" class="input" type="text" placeholder="Contoh: Pak Budi" />
+            </div>
+
+            <button type="submit" class="btn btn-blue btn-block">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>SIMPAN PENGATURAN</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="card form-grid">
+          <h2 style="margin:0;font-size:19px;font-weight:800;color:var(--navy);">Data Tersimpan di HP</h2>
+          <div class="breakdown-list" style="border-top:none;padding-top:0;">
+            <div class="breakdown-row">
+              <span>Nama Petambak</span>
+              <strong id="show-nama-petambak">-</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Nombor WhatsApp</span>
+              <strong id="show-wa-saya" class="tabular">Belum diisi</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Nama Tambak</span>
+              <strong id="show-nama-tambak">-</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Nama Pembeli</span>
+              <strong id="show-nama-pembeli">-</strong>
+            </div>
+          </div>
+          <p class="section-meta" style="margin:0;">Data ini kekal tersimpan dalam memori HP walaupun aplikasi ditutup atau tiada internet.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION (5 MENU BAWAH) -->
+  <nav class="bottom-nav" aria-label="Menu Bawah">
+    <button class="nav-item active" data-tab="tambak" onclick="switchTab('tambak')">
+      <span class="nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <path d="M3 12c2.5-1.5 4.5-1.5 6 0s3.5 1.5 6 0 3.5-1.5 6 0"/>
+        </svg>
+      </span>
+      <span>TAMBAK</span>
+    </button>
+
+    <button class="nav-item" data-tab="harian" onclick="switchTab('harian')">
+      <span class="nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+          <path d="M9 12h6M9 16h4"/>
+        </svg>
+      </span>
+      <span>HARIAN</span>
+    </button>
+
+    <button class="nav-item" data-tab="duit" onclick="switchTab('duit')">
+      <span class="nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="6" width="20" height="13" rx="2.5"/>
+          <path d="M16 12.5h4"/>
+          <circle cx="15.5" cy="12.5" r="1" fill="currentColor"/>
+          <path d="M6 6V4.5A1.5 1.5 0 0 1 7.5 3h11"/>
+        </svg>
+      </span>
+      <span>DUIT</span>
+    </button>
+
+    <button class="nav-item" data-tab="panen" onclick="switchTab('panen')">
+      <span class="nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 10h12l-1.5 9h-9L6 10z"/>
+          <path d="M9 10V7a3 3 0 0 1 6 0v3"/>
+          <path d="M4 10h16"/>
+        </svg>
+      </span>
+      <span>PANEN</span>
+    </button>
+
+    <button class="nav-item" data-tab="pengaturan" onclick="switchTab('pengaturan')">
+      <span class="nav-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </span>
+      <span>PENGATURAN</span>
+    </button>
+  </nav>
+
+  <!-- MODAL TAMBAH / EDIT TAMBAK -->
+  <div id="pond-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pond-modal-title" onclick="handleBackdropClick(event)">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="pond-modal-title" class="sheet-title">Tambah Tambak Baru</h2>
+        <button type="button" class="close-btn" onclick="closePondModal()" aria-label="Tutup">&times;</button>
+      </div>
+
+      <form id="pond-form" class="form-grid" onsubmit="savePond(event)">
+        <input type="hidden" id="edit-pond-id" />
+
+        <div class="field">
+          <label for="pond-name">Nama Tambak</label>
+          <input id="pond-name" class="input" type="text" placeholder="Contoh: A10, A15, A20" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="pond-luas">Luas Tambak (m²)</label>
+            <input id="pond-luas" class="input tabular" type="number" min="1" step="1" inputmode="numeric" placeholder="2500" required />
+          </div>
+          <div class="field">
+            <label for="pond-benih">Jumlah Benih (ekor)</label>
+            <input id="pond-benih" class="input tabular" type="number" min="1" step="100" inputmode="numeric" placeholder="250000" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pond-tebar">Tarikh Tebar</label>
+          <input id="pond-tebar" class="input tabular" type="date" oninput="updateModalDocPreview()" required />
+          <div id="modal-doc-preview" class="doc-banner" style="margin-top:6px;">
+            <div>
+              <div id="modal-doc-val" class="doc-big tabular">DOC 0 HARI</div>
+              <div class="doc-sub">Dikira automatik: Tarikh Hari Ini - Tarikh Tebar</div>
+            </div>
+            <span id="modal-fase-tag" class="fase-tag fase-awal">FASE AWAL</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Status Tambak</label>
+          <div class="seg-grid-3">
+            <button type="button" id="st-btn-SEHAT" class="seg-btn active-sehat" onclick="setPondStatus('SEHAT')">SEHAT</button>
+            <button type="button" id="st-btn-WASPADA" class="seg-btn" onclick="setPondStatus('WASPADA')">WASPADA</button>
+            <button type="button" id="st-btn-KRITIS" class="seg-btn" onclick="setPondStatus('KRITIS')">KRITIS</button>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-top:4px;">
+          <button type="button" class="btn btn-soft" onclick="closePondModal()">Batal</button>
+          <button type="submit" class="btn btn-blue">SIMPAN TAMBAK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS (Pengganti window.confirm untuk WebView) -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" onclick="closeConfirmModal()">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <h2 id="confirm-title" class="sheet-title" style="margin-bottom:8px;">Hapus Data?</h2>
+      <p id="confirm-msg" style="margin:0 0 18px;font-size:16px;color:var(--text-muted);"></p>
+      <div class="form-row-2">
+        <button type="button" class="btn btn-soft" onclick="closeConfirmModal()">Batal</button>
+        <button type="button" id="confirm-yes-btn" class="btn btn-danger-soft" style="background:var(--red);color:#fff;border:none;">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "buku_tambak_udang_v2";
+
+      const DEFAULT_STATE = {
+        ponds: [],
+        dailyLogs: [],
+        finance: {
+          modalBenih: "",
+          modalPakan: "",
+          modalUbat: "",
+          hasilKg: "",
+          hargaKg: ""
+        },
+        panen: {
+          targetDate: "",
+          pondId: "",
+          estKg: "",
+          selectedSize: "70",
+          price100: "",
+          price70: "",
+          price50: ""
+        },
+        settings: {
+          namaPetambak: "",
+          waNumber: "",
+          namaTambak: "",
+          namaPembeli: ""
+        }
+      };
+
+      let memoryFallback = null;
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const parsed = JSON.parse(raw);
+          return {
+            ponds: Array.isArray(parsed.ponds) ? parsed.ponds : DEFAULT_STATE.ponds,
+            dailyLogs: Array.isArray(parsed.dailyLogs) ? parsed.dailyLogs : DEFAULT_STATE.dailyLogs,
+            finance: Object.assign({}, DEFAULT_STATE.finance, parsed.finance || {}),
+            panen: Object.assign({}, DEFAULT_STATE.panen, parsed.panen || {}),
+            settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {})
+          };
+        } catch (e) {
+          return memoryFallback || JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+      }
+
+      function saveState() {
+        memoryFallback = state;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Safe fallback in restricted WebView environments
+        }
+      }
+
+      let state = loadState();
+      let selectedPondForHarian = state.ponds[0] ? state.ponds[0].id : "";
+      let selectedAnco = "Habis";
+      let modalPondStatus = "SEHAT";
+      let toastTimer = null;
+
+      function fmtNum(n) {
+        return Number(n || 0).toLocaleString("id-ID");
+      }
+
+      function fmtRp(n) {
+        const num = Math.round(Number(n || 0));
+        const sign = num < 0 ? "-" : "";
+        return sign + "Rp " + Math.abs(num).toLocaleString("id-ID");
+      }
+
+      function escHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      // Navigation
+      window.switchTab = function (tabId) {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        document.getElementById("tab-" + tabId).classList.add("active");
+
+        document.querySelectorAll("[data-tab]").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+        });
+
+        if (tabId === "harian") {
+          renderHarianPickers();
+          checkDoAlert();
+        } else if (tabId === "panen") {
+          renderPanenPondSelect();
+          updatePanenUI();
+        } else if (tabId === "pengaturan") {
+          populateSettingsInputs();
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+
+      // ==================== 1. TAMBAK ====================
+      function statusIconSvg(status) {
+        if (status === "SEHAT") {
+          return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        }
+        if (status === "WASPADA") {
+          return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+        }
+        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function dateOffsetISO(daysAgo) {
+        const d = new Date();
+        d.setDate(d.getDate() - (Number(daysAgo) || 0));
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + day;
+      }
+
+      function calcDocFromTebar(tebarDate) {
+        if (!tebarDate) return 0;
+        const today = new Date(getTodayISO() + "T00:00:00");
+        const tebar = new Date(tebarDate + "T00:00:00");
+        if (isNaN(tebar.getTime())) return 0;
+        return Math.max(0, Math.round((today - tebar) / 86400000));
+      }
+
+      function getPondDoc(pond) {
+        if (pond && pond.tebarDate) {
+          return calcDocFromTebar(pond.tebarDate);
+        }
+        return Number((pond && pond.doc) || 0);
+      }
+
+      function getDocPhase(docDays) {
+        if (docDays >= 61) {
+          return { label: "SIAP PANEN", cls: "fase-panen" };
+        }
+        if (docDays >= 31) {
+          return { label: "FASE TENGAH", cls: "fase-tengah" };
+        }
+        return { label: "FASE AWAL", cls: "fase-awal" };
+      }
+
+      function renderPonds() {
+        const container = document.getElementById("pond-list");
+        const summary = document.getElementById("tambak-summary");
+        const searchWrap = document.getElementById("tambak-search-wrap");
+        const searchInp = document.getElementById("tambak-search");
+        const farmTitle = (state.settings && state.settings.namaTambak) ? state.settings.namaTambak : "";
+
+        const totalBenih = state.ponds.reduce((acc, p) => acc + Number(p.benih || 0), 0);
+        summary.textContent = (farmTitle ? farmTitle + " · " : "") + state.ponds.length + " Petak Aktif" + (totalBenih > 0 ? " · " + fmtNum(totalBenih) + " Total Benih" : "");
+
+        searchWrap.style.display = state.ponds.length > 6 ? "block" : "none";
+        const query = (searchInp && searchInp.value ? searchInp.value.trim().toLowerCase() : "");
+        const filteredPonds = query
+          ? state.ponds.filter(p => (p.name || "").toLowerCase().includes(query))
+          : state.ponds;
+
+        if (state.ponds.length === 0) {
+          container.innerHTML = '<div class="card empty-state" style="grid-column:1/-1;">Belum ada tambak. Tekan butang biru <strong>+ TAMBAH TAMBAK BARU</strong> di atas untuk menambah tambak anda.</div>';
+          return;
+        }
+
+        if (filteredPonds.length === 0) {
+          container.innerHTML = '<div class="card empty-state" style="grid-column:1/-1;">Tiada tambak sepadan dengan carian "' + escHtml(query) + '".</div>';
+          return;
+        }
+
+        container.innerHTML = filteredPonds.map(pond => {
+          const docDays = getPondDoc(pond);
+          const phase = getDocPhase(docDays);
+          const tebarLabel = pond.tebarDate ? ("Tebar: " + pond.tebarDate) : "Tarikh tebar belum diisi";
+          const pondLogs = state.dailyLogs.filter(l => l.pondId === pond.id);
+
+          const logsHtml = pondLogs.length === 0
+            ? '<div style="font-size:13px;color:var(--text-muted);padding:6px 0;">Belum ada catatan harian.</div>'
+            : pondLogs.slice(0, 5).map(log => {
+                const isLowDo = Number(log.doVal) < 4;
+                return `
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid #edf3f9;font-size:13px;" class="tabular">
+                    <div>
+                      <div style="font-weight:700;color:var(--navy);">${escHtml(formatShortTime(log.timestamp))}</div>
+                      <div style="color:var(--text);margin-top:2px;">
+                        Pakan <strong>${log.pakan} kg</strong> ·
+                        <span style="${isLowDo ? "color:var(--red);font-weight:800;" : ""}">DO <strong>${Number(log.doVal).toFixed(1)}</strong></span> ·
+                        pH <strong>${Number(log.phVal).toFixed(1)}</strong> ·
+                        Mati <strong>${fmtNum(log.kematian)}</strong>
+                      </div>
+                    </div>
+                    <button type="button" class="btn-danger-soft" style="min-height:32px;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:700;flex-shrink:0;" onclick="deleteDailyLog('${escHtml(log.id)}')">Hapus</button>
+                  </div>
+                `;
+              }).join("") + (pondLogs.length > 5 ? `<div style="font-size:12px;color:var(--ocean);font-weight:700;padding-top:6px;">+${pondLogs.length - 5} catatan lagi (lihat di menu HARIAN)</div>` : "");
+
+          return `
+            <article class="card pond-card">
+              <div class="pond-card-top">
+                <div>
+                  <h2 class="pond-name">${escHtml(pond.name)}</h2>
+                  <p class="pond-sub tabular">${escHtml(tebarLabel)}</p>
+                </div>
+                <span class="status-tag status-${escHtml(pond.status)}">
+                  ${statusIconSvg(pond.status)}
+                  <span>${escHtml(pond.status)}</span>
+                </span>
+              </div>
+
+              <div class="doc-banner">
+                <div>
+                  <div class="doc-big tabular">DOC ${fmtNum(docDays)} HARI</div>
+                  <div class="doc-sub">Dikira automatik dari tarikh tebar</div>
+                </div>
+                <span class="fase-tag ${phase.cls}">${phase.label}</span>
+              </div>
+
+              <div class="metrics-row tabular">
+                <div class="metric-cell">
+                  <div class="metric-label">Luas Tambak</div>
+                  <div class="metric-val">${fmtNum(pond.luas)} m²</div>
+                </div>
+                <div class="metric-cell">
+                  <div class="metric-label">Jumlah Benih</div>
+                  <div class="metric-val">${fmtNum(pond.benih)} ekor</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <span style="font-size:13px;font-weight:800;color:var(--navy);">Riwayat Harian (${pondLogs.length})</span>
+                </div>
+                <div>${logsHtml}</div>
+              </div>
+
+              <div class="pond-actions">
+                <button type="button" class="btn btn-soft btn-sm" onclick="goLogPond('${escHtml(pond.id)}')">Catat Harian</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="openPondModal('${escHtml(pond.id)}')" aria-label="Edit ${escHtml(pond.name)}">Edit</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" onclick="askDeletePond('${escHtml(pond.id)}')" aria-label="Hapus ${escHtml(pond.name)}">Hapus</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      window.goLogPond = function (pondId) {
+        selectedPondForHarian = pondId;
+        switchTab("harian");
+      };
+
+      window.setPondStatus = function (status) {
+        modalPondStatus = status;
+        ["SEHAT", "WASPADA", "KRITIS"].forEach(s => {
+          const btn = document.getElementById("st-btn-" + s);
+          btn.className = "seg-btn";
+          if (s === status) {
+            btn.classList.add("active-" + s.toLowerCase());
+          }
+        });
+      };
+
+      window.updateModalDocPreview = function () {
+        const tebarVal = document.getElementById("pond-tebar").value;
+        const docDays = calcDocFromTebar(tebarVal);
+        const phase = getDocPhase(docDays);
+        document.getElementById("modal-doc-val").textContent = "DOC " + fmtNum(docDays) + " HARI";
+        const faseEl = document.getElementById("modal-fase-tag");
+        faseEl.textContent = phase.label;
+        faseEl.className = "fase-tag " + phase.cls;
+      };
+
+      window.openPondModal = function (pondId) {
+        const modal = document.getElementById("pond-modal");
+        const title = document.getElementById("pond-modal-title");
+        const idInp = document.getElementById("edit-pond-id");
+        const nameInp = document.getElementById("pond-name");
+        const luasInp = document.getElementById("pond-luas");
+        const tebarInp = document.getElementById("pond-tebar");
+        const benihInp = document.getElementById("pond-benih");
+
+        tebarInp.max = getTodayISO();
+
+        if (pondId) {
+          const pond = state.ponds.find(p => p.id === pondId);
+          if (!pond) return;
+          const docDays = getPondDoc(pond);
+          title.textContent = "Edit Data Tambak";
+          idInp.value = pond.id;
+          nameInp.value = pond.name;
+          luasInp.value = pond.luas;
+          tebarInp.value = pond.tebarDate || dateOffsetISO(docDays);
+          benihInp.value = pond.benih;
+          setPondStatus(pond.status || "SEHAT");
+        } else {
+          title.textContent = "Tambah Tambak Baru";
+          idInp.value = "";
+          nameInp.value = "";
+          luasInp.value = "";
+          tebarInp.value = getTodayISO();
+          benihInp.value = "";
+          setPondStatus("SEHAT");
+        }
+        updateModalDocPreview();
+        modal.classList.add("open");
+        setTimeout(() => nameInp.focus(), 120);
+      };
+
+      window.closePondModal = function () {
+        document.getElementById("pond-modal").classList.remove("open");
+      };
+
+      window.handleBackdropClick = function (e) {
+        if (e.target.id === "pond-modal") closePondModal();
+      };
+
+      window.savePond = function (e) {
+        e.preventDefault();
+        const editId = document.getElementById("edit-pond-id").value;
+        const name = document.getElementById("pond-name").value.trim();
+        const luas = Number(document.getElementById("pond-luas").value) || 0;
+        const tebarDate = document.getElementById("pond-tebar").value;
+        const benih = Number(document.getElementById("pond-benih").value) || 0;
+
+        if (!name || luas <= 0 || benih <= 0 || !tebarDate) {
+          showToast("Lengkapi nama tambak, luas, benih, dan tarikh tebar");
+          return;
+        }
+
+        const doc = calcDocFromTebar(tebarDate);
+
+        if (editId) {
+          const idx = state.ponds.findIndex(p => p.id === editId);
+          if (idx !== -1) {
+            state.ponds[idx] = Object.assign({}, state.ponds[idx], {
+              name, luas, doc, tebarDate, benih, status: modalPondStatus
+            });
+            state.dailyLogs.forEach(l => {
+              if (l.pondId === editId) l.pondName = name;
+            });
+            showToast(name + " berjaya dikemaskini (DOC " + doc + " Hari)");
+          }
+        } else {
+          const newId = "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+          state.ponds.push({
+            id: newId,
+            name,
+            luas,
+            benih,
+            doc,
+            tebarDate,
+            status: modalPondStatus
+          });
+          if (!selectedPondForHarian) selectedPondForHarian = newId;
+          showToast(name + " berjaya ditambah (DOC " + doc + " Hari)");
+        }
+
+        saveState();
+        closePondModal();
+        renderPonds();
+        renderHarianPickers();
+        renderDailyHistory();
+        renderPanenPondSelect();
+      };
+
+      let pendingConfirmFn = null;
+      window.askDeletePond = function (pondId) {
+        const pond = state.ponds.find(p => p.id === pondId);
+        if (!pond) return;
+        document.getElementById("confirm-title").textContent = "Hapus " + pond.name + "?";
+        document.getElementById("confirm-msg").textContent = "Data tambak ini akan dihapus dari penyimpanan HP.";
+        pendingConfirmFn = function () {
+          state.ponds = state.ponds.filter(p => p.id !== pondId);
+          state.dailyLogs = state.dailyLogs.filter(l => l.pondId !== pondId);
+          if (selectedPondForHarian === pondId) {
+            selectedPondForHarian = state.ponds[0] ? state.ponds[0].id : "";
+          }
+          saveState();
+          renderPonds();
+          renderHarianPickers();
+          renderDailyHistory();
+          renderPanenPondSelect();
+          showToast(pond.name + " dihapus");
+        };
+        document.getElementById("confirm-modal").classList.add("open");
+      };
+
+      window.closeConfirmModal = function () {
+        document.getElementById("confirm-modal").classList.remove("open");
+        pendingConfirmFn = null;
+      };
+
+      document.getElementById("confirm-yes-btn").addEventListener("click", function () {
+        if (pendingConfirmFn) pendingConfirmFn();
+        closeConfirmModal();
+      });
+
+      // ==================== 2. HARIAN ====================
+      function renderHarianPickers() {
+        const sel = document.getElementById("harian-pond-select");
+        const wrap = document.getElementById("harian-pond-picker");
+        if (state.ponds.length === 0) {
+          sel.innerHTML = '<option value="">Tiada tambak — tambah di menu TAMBAK</option>';
+          wrap.innerHTML = '<div class="field-hint">Tambahkan tambak dulu di menu TAMBAK.</div>';
+          return;
+        }
+        if (!state.ponds.some(p => p.id === selectedPondForHarian)) {
+          selectedPondForHarian = state.ponds[0].id;
+        }
+        sel.innerHTML = state.ponds.map(p =>
+          `<option value="${escHtml(p.id)}" ${p.id === selectedPondForHarian ? "selected" : ""}>${escHtml(p.name)} (${fmtNum(getPondDoc(p))} Hari)</option>`
+        ).join("");
+        wrap.innerHTML = state.ponds.map(p => `
+          <button type="button" class="pond-pick-btn ${p.id === selectedPondForHarian ? "active" : ""}" onclick="selectHarianPond('${escHtml(p.id)}')">
+            ${escHtml(p.name)}
+          </button>
+        `).join("");
+      }
+
+      window.selectHarianPond = function (pondId) {
+        selectedPondForHarian = pondId;
+        renderHarianPickers();
+        renderDailyHistory();
+      };
+
+      window.setAnco = function (val) {
+        selectedAnco = val;
+        const btnHabis = document.getElementById("btn-anco-habis");
+        const btnSisa = document.getElementById("btn-anco-sisa");
+        btnHabis.className = "seg-btn" + (val === "Habis" ? " active-habis" : "");
+        btnSisa.className = "seg-btn" + (val === "Sisa" ? " active-sisa" : "");
+      };
+
+      window.checkDoAlert = function () {
+        const raw = document.getElementById("inp-do").value;
+        const doInput = document.getElementById("inp-do");
+        const alertBox = document.getElementById("do-danger-alert");
+        if (raw !== "" && !isNaN(Number(raw)) && Number(raw) < 4) {
+          alertBox.classList.add("visible");
+          doInput.classList.add("input-danger");
+        } else {
+          alertBox.classList.remove("visible");
+          doInput.classList.remove("input-danger");
+        }
+      };
+
+      function refreshPondStatusFromLogs(pond) {
+        if (!pond) return;
+        const latest = state.dailyLogs.find(l => l.pondId === pond.id);
+        if (!latest) {
+          delete pond.lastDo;
+          delete pond.lastPh;
+          delete pond.lastSuhu;
+          return;
+        }
+        pond.lastDo = latest.doVal;
+        pond.lastPh = latest.phVal;
+        pond.lastSuhu = latest.suhuVal;
+        if (latest.doVal < 4 || latest.phVal < 7.0 || latest.phVal > 9.0 || latest.kematian >= 50) {
+          pond.status = "KRITIS";
+        } else if (latest.doVal < 4.6 || latest.anco === "Sisa" || latest.phVal < 7.5 || latest.phVal > 8.5 || latest.kematian >= 15) {
+          pond.status = "WASPADA";
+        } else {
+          pond.status = "SEHAT";
+        }
+      }
+
+      window.saveDailyLog = function (e) {
+        e.preventDefault();
+        const pond = state.ponds.find(p => p.id === selectedPondForHarian);
+        if (!pond) {
+          showToast("Tambah tambak dulu di menu TAMBAK");
+          return;
+        }
+
+        const pakanRaw = document.getElementById("inp-pakan").value;
+        const doRaw = document.getElementById("inp-do").value;
+        const phRaw = document.getElementById("inp-ph").value;
+        const suhuRaw = document.getElementById("inp-suhu").value;
+        const kematianRaw = document.getElementById("inp-kematian").value;
+
+        if (pakanRaw === "" || doRaw === "" || phRaw === "") {
+          showToast("Isi Pakan, DO, dan pH terlebih dahulu");
+          return;
+        }
+
+        const pakan = Number(pakanRaw);
+        const doVal = Number(doRaw);
+        const phVal = Number(phRaw);
+        const suhuVal = suhuRaw === "" ? null : Number(suhuRaw);
+        const kematian = kematianRaw === "" ? 0 : Number(kematianRaw);
+
+        const log = {
+          id: "log-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          pondId: pond.id,
+          pondName: pond.name,
+          timestamp: new Date().toISOString(),
+          pakan,
+          anco: selectedAnco,
+          doVal,
+          phVal,
+          suhuVal,
+          kematian
+        };
+
+        state.dailyLogs.unshift(log);
+        refreshPondStatusFromLogs(pond);
+        saveState();
+
+        // Reset form fields except keep DO danger banner visible if DO < 4
+        document.getElementById("inp-pakan").value = "";
+        document.getElementById("inp-ph").value = "";
+        document.getElementById("inp-suhu").value = "";
+        document.getElementById("inp-kematian").value = "";
+        if (doVal >= 4) {
+          document.getElementById("inp-do").value = "";
+        }
+
+        renderPonds();
+        renderDailyHistory();
+        checkDoAlert();
+
+        if (doVal < 4) {
+          showToast("BAHAYA DO < 4! HIDUPKAN KINCIR!");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          showToast("Catatan " + pond.name + " tersimpan di HP");
+        }
+      };
+
+      window.deleteDailyLog = function (logId) {
+        const target = state.dailyLogs.find(l => l.id === logId);
+        state.dailyLogs = state.dailyLogs.filter(l => l.id !== logId);
+        if (target) {
+          const pond = state.ponds.find(p => p.id === target.pondId);
+          refreshPondStatusFromLogs(pond);
+        }
+        saveState();
+        renderPonds();
+        renderDailyHistory();
+        showToast("Catatan dihapus");
+      };
+
+      function formatShortTime(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) + " · " +
+                 d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      function renderDailyHistory() {
+        const wrap = document.getElementById("harian-history");
+        const countEl = document.getElementById("log-count");
+        const titleEl = document.getElementById("harian-history-title");
+        const activePond = state.ponds.find(p => p.id === selectedPondForHarian);
+
+        const logsToShow = activePond
+          ? state.dailyLogs.filter(l => l.pondId === activePond.id)
+          : state.dailyLogs;
+
+        titleEl.textContent = activePond ? ("Riwayat Harian · " + activePond.name) : "Riwayat Harian";
+        countEl.textContent = logsToShow.length + " catatan";
+
+        if (logsToShow.length === 0) {
+          wrap.innerHTML = activePond
+            ? '<div class="empty-state">Belum ada catatan harian untuk ' + escHtml(activePond.name) + '.</div>'
+            : '<div class="empty-state">Belum ada catatan harian tersimpan.</div>';
+          return;
+        }
+
+        wrap.innerHTML = logsToShow.map(log => {
+          const isLowDo = Number(log.doVal) < 4;
+          const suhuText = (log.suhuVal !== null && log.suhuVal !== undefined && log.suhuVal !== "")
+            ? `<span>Suhu: <strong>${Number(log.suhuVal).toFixed(1)}°C</strong></span>`
+            : "";
+          return `
+            <div class="log-item">
+              <div class="log-top">
+                <span class="log-title">${escHtml(log.pondName)}</span>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="log-date tabular">${escHtml(formatShortTime(log.timestamp))}</span>
+                  <button type="button" class="btn-danger-soft" style="min-height:36px;padding:4px 10px;border-radius:8px;font-size:13px;font-weight:700;" onclick="deleteDailyLog('${escHtml(log.id)}')">Hapus</button>
+                </div>
+              </div>
+              <div class="log-stats tabular">
+                <span>Pakan: <strong>${log.pakan} kg</strong></span>
+                <span>Anco: <strong>${escHtml(log.anco)}</strong></span>
+                <span style="${isLowDo ? "color:var(--red);font-weight:800;" : ""}">DO: <strong>${Number(log.doVal).toFixed(1)}</strong>${isLowDo ? " (BAHAYA!)" : ""}</span>
+                <span>pH: <strong>${Number(log.phVal).toFixed(1)}</strong></span>
+                ${suhuText}
+                <span>Mati: <strong>${fmtNum(log.kematian)} ekor</strong></span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // ==================== 3. DUIT ====================
+      function populateFinanceInputs() {
+        const f = state.finance;
+        document.getElementById("inp-modal-benih").value = f.modalBenih === "" || f.modalBenih === undefined ? "" : f.modalBenih;
+        document.getElementById("inp-modal-pakan").value = f.modalPakan === "" || f.modalPakan === undefined ? "" : f.modalPakan;
+        document.getElementById("inp-modal-ubat").value = f.modalUbat === "" || f.modalUbat === undefined ? "" : f.modalUbat;
+        document.getElementById("inp-hasil-kg").value = f.hasilKg === "" || f.hasilKg === undefined ? "" : f.hasilKg;
+        document.getElementById("inp-harga-kg").value = f.hargaKg === "" || f.hargaKg === undefined ? "" : f.hargaKg;
+        computeAndRenderProfit(false);
+      }
+
+      window.calculateProfit = function (e) {
+        e.preventDefault();
+        computeAndRenderProfit(true);
+      };
+
+      function computeAndRenderProfit(notify) {
+        const rawBenih = document.getElementById("inp-modal-benih").value;
+        const rawPakan = document.getElementById("inp-modal-pakan").value;
+        const rawUbat = document.getElementById("inp-modal-ubat").value;
+        const rawKg = document.getElementById("inp-hasil-kg").value;
+        const rawHarga = document.getElementById("inp-harga-kg").value;
+
+        const modalBenih = rawBenih === "" ? 0 : (Number(rawBenih) || 0);
+        const modalPakan = rawPakan === "" ? 0 : (Number(rawPakan) || 0);
+        const modalUbat = rawUbat === "" ? 0 : (Number(rawUbat) || 0);
+        const hasilKg = rawKg === "" ? 0 : (Number(rawKg) || 0);
+        const hargaKg = rawHarga === "" ? 0 : (Number(rawHarga) || 0);
+
+        state.finance = {
+          modalBenih: rawBenih === "" ? "" : modalBenih,
+          modalPakan: rawPakan === "" ? "" : modalPakan,
+          modalUbat: rawUbat === "" ? "" : modalUbat,
+          hasilKg: rawKg === "" ? "" : hasilKg,
+          hargaKg: rawHarga === "" ? "" : hargaKg
+        };
+        saveState();
+
+        const totalModal = modalBenih + modalPakan + modalUbat;
+        const pendapatan = hasilKg * hargaKg;
+        const untungBersih = pendapatan - totalModal;
+        const margin = pendapatan > 0 ? ((untungBersih / pendapatan) * 100).toFixed(1) : "0";
+
+        const box = document.getElementById("profit-result");
+        const kicker = document.getElementById("profit-kicker");
+        const amountEl = document.getElementById("profit-amount");
+
+        if (untungBersih < 0) {
+          box.classList.add("loss");
+          kicker.textContent = "RUGI BERSIH";
+        } else {
+          box.classList.remove("loss");
+          kicker.textContent = "UNTUNG BERSIH";
+        }
+
+        amountEl.textContent = fmtRp(untungBersih);
+        document.getElementById("res-pendapatan").textContent = fmtRp(pendapatan);
+        document.getElementById("res-modal").textContent = fmtRp(totalModal);
+        document.getElementById("res-margin").textContent = margin + "%";
+        document.getElementById("det-benih").textContent = fmtRp(modalBenih);
+        document.getElementById("det-pakan").textContent = fmtRp(modalPakan);
+        document.getElementById("det-ubat").textContent = fmtRp(modalUbat);
+
+        if (notify) {
+          showToast("Hitungan untung bersih disimpan");
+        }
+      }
+
+      // ==================== 4. PANEN ====================
+      function renderPanenPondSelect() {
+        const sel = document.getElementById("inp-panen-pond");
+        if (state.ponds.length === 0) {
+          sel.innerHTML = '<option value="">Semua Tambak</option>';
+          return;
+        }
+        if (!state.ponds.some(p => p.id === state.panen.pondId)) {
+          state.panen.pondId = state.ponds[0].id;
+        }
+        sel.innerHTML = state.ponds.map(p =>
+          `<option value="${escHtml(p.id)}" ${p.id === state.panen.pondId ? "selected" : ""}>${escHtml(p.name)} (DOC ${fmtNum(getPondDoc(p))})</option>`
+        ).join("");
+      }
+
+      function populatePanenInputs() {
+        const p = state.panen;
+        document.getElementById("inp-panen-date").value = p.targetDate || "";
+        document.getElementById("inp-panen-est-kg").value = p.estKg === "" || p.estKg === undefined ? "" : p.estKg;
+        document.getElementById("price-100").value = p.price100 === "" || p.price100 === undefined ? "" : p.price100;
+        document.getElementById("price-70").value = p.price70 === "" || p.price70 === undefined ? "" : p.price70;
+        document.getElementById("price-50").value = p.price50 === "" || p.price50 === undefined ? "" : p.price50;
+        selectSize(p.selectedSize || "70", true);
+      }
+
+      window.selectSize = function (size, skipSave) {
+        state.panen.selectedSize = size;
+        ["100", "70", "50"].forEach(s => {
+          document.getElementById("size-card-" + s).classList.toggle("selected", s === size);
+        });
+        if (!skipSave) saveState();
+        updatePanenUI();
+      };
+
+      window.savePanenState = function () {
+        const rawEstKg = document.getElementById("inp-panen-est-kg").value;
+        const rawP100 = document.getElementById("price-100").value;
+        const rawP70 = document.getElementById("price-70").value;
+        const rawP50 = document.getElementById("price-50").value;
+
+        state.panen.targetDate = document.getElementById("inp-panen-date").value;
+        state.panen.pondId = document.getElementById("inp-panen-pond").value;
+        state.panen.estKg = rawEstKg === "" ? "" : (Number(rawEstKg) || 0);
+        state.panen.price100 = rawP100 === "" ? "" : (Number(rawP100) || 0);
+        state.panen.price70 = rawP70 === "" ? "" : (Number(rawP70) || 0);
+        state.panen.price50 = rawP50 === "" ? "" : (Number(rawP50) || 0);
+        saveState();
+        updatePanenUI();
+      };
+
+      function normalizePhone(raw) {
+        let digits = String(raw || "").replace(/[^0-9]/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("0")) {
+          digits = "62" + digits.slice(1);
+        }
+        return digits;
+      }
+
+      function buildWaMessage() {
+        const p = state.panen;
+        const s = state.settings || {};
+        const pond = state.ponds.find(x => x.id === p.pondId);
+        const pondName = pond ? pond.name : "-";
+        const farmName = s.namaTambak ? s.namaTambak : "Tambak Udang";
+        const buyerName = (s.namaPembeli || "").trim();
+        const farmerName = (s.namaPetambak || "").trim();
+        const dateFormatted = p.targetDate
+          ? new Date(p.targetDate + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+          : "-";
+
+        const p100 = Number(p.price100) || 0;
+        const p70 = Number(p.price70) || 0;
+        const p50 = Number(p.price50) || 0;
+        const estKg = Number(p.estKg) || 0;
+        const activePrice = p.selectedSize === "100" ? p100 : (p.selectedSize === "50" ? p50 : p70);
+        const estTotal = estKg * activePrice;
+
+        const lines = [];
+        if (buyerName) {
+          lines.push("Halo " + buyerName + ",");
+          lines.push(farmerName ? ("Saya " + farmerName + " dari " + farmName + ".") : ("Saya petambak udang dari " + farmName + "."));
+        } else {
+          lines.push(farmerName ? ("Halo, saya " + farmerName + " dari " + farmName + ".") : ("Halo, saya petambak udang dari " + farmName + "."));
+        }
+
+        lines.push("Info Panen: " + pondName);
+        lines.push("Anggaran Tarikh Panen: " + dateFormatted);
+        lines.push("Estimasi Tonase: " + fmtNum(estKg) + " KG (Target Size " + p.selectedSize + ")");
+        lines.push("Harga Udang Hari Ini:");
+        lines.push("- Size 100: " + (p100 > 0 ? fmtRp(p100) + "/kg" : "-"));
+        lines.push("- Size 70: " + (p70 > 0 ? fmtRp(p70) + "/kg" : "-"));
+        lines.push("- Size 50: " + (p50 > 0 ? fmtRp(p50) + "/kg" : "-"));
+        lines.push("Estimasi Nilai Panen: " + fmtRp(estTotal));
+
+        return lines.join("\n");
+      }
+
+      function updatePanenUI() {
+        const p = state.panen;
+        const countdownEl = document.getElementById("panen-countdown");
+        if (p.targetDate) {
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const target = new Date(p.targetDate + "T00:00:00");
+          const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+          if (diffDays > 0) {
+            countdownEl.textContent = diffDays + " hari lagi menuju panen";
+          } else if (diffDays === 0) {
+            countdownEl.textContent = "Hari ini jadwal panen!";
+          } else {
+            countdownEl.textContent = "Lewat " + Math.abs(diffDays) + " hari dari rencana";
+          }
+        } else {
+          countdownEl.textContent = "Pilih tanggal rencana panen";
+        }
+
+        const savedPhone = normalizePhone(state.settings && state.settings.waNumber);
+        const waDisplay = document.getElementById("panen-wa-display");
+        const waWarning = document.getElementById("panen-wa-warning");
+        if (savedPhone) {
+          waDisplay.textContent = "+" + savedPhone;
+          waDisplay.style.color = "var(--navy)";
+          waWarning.classList.remove("visible");
+        } else {
+          waDisplay.textContent = "Belum diisi di Pengaturan";
+          waDisplay.style.color = "var(--red)";
+        }
+
+        const activePrice = p.selectedSize === "100" ? (Number(p.price100) || 0) : (p.selectedSize === "50" ? (Number(p.price50) || 0) : (Number(p.price70) || 0));
+        const estTotal = (Number(p.estKg) || 0) * activePrice;
+        document.getElementById("panen-est-total").textContent = fmtRp(estTotal) + " (Size " + p.selectedSize + ")";
+        document.getElementById("wa-preview").textContent = buildWaMessage();
+      }
+
+      window.sellViaWhatsApp = function () {
+        savePanenState();
+        const phone = normalizePhone(state.settings && state.settings.waNumber);
+        if (!phone) {
+          document.getElementById("panen-wa-warning").classList.add("visible");
+          showToast("Sila isi nombor WhatsApp dulu di menu Pengaturan");
+          return;
+        }
+
+        const text = encodeURIComponent(buildWaMessage());
+        const waUrl = "https://wa.me/" + phone + "?text=" + text;
+
+        const link = document.createElement("a");
+        link.href = waUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast("Menghantar ke WhatsApp +" + phone + "...");
+      };
+
+      window.copyWaMessage = function () {
+        const msg = buildWaMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => {
+            showToast("Teks penawaran disalin");
+          }).catch(() => fallbackCopy(msg));
+        } else {
+          fallbackCopy(msg);
+        }
+      };
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Teks penawaran disalin");
+        } catch (e) {
+          showToast("Gagal menyalin teks");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ==================== 5. PENGATURAN ====================
+      function populateSettingsInputs() {
+        const s = state.settings || {};
+        document.getElementById("set-nama-petambak").value = s.namaPetambak || "";
+        document.getElementById("set-wa-saya").value = s.waNumber || "";
+        document.getElementById("set-nama-tambak").value = s.namaTambak || "";
+        document.getElementById("set-nama-pembeli").value = s.namaPembeli || "";
+        renderSettingsPreview();
+      }
+
+      function renderSettingsPreview() {
+        const s = state.settings || {};
+        const phone = normalizePhone(s.waNumber);
+        document.getElementById("show-nama-petambak").textContent = s.namaPetambak || "-";
+        document.getElementById("show-wa-saya").textContent = phone ? ("+" + phone) : "Belum diisi";
+        document.getElementById("show-nama-tambak").textContent = s.namaTambak || "-";
+        document.getElementById("show-nama-pembeli").textContent = s.namaPembeli || "-";
+      }
+
+      window.saveSettings = function (e) {
+        e.preventDefault();
+        const namaPetambak = document.getElementById("set-nama-petambak").value.trim();
+        const waRaw = document.getElementById("set-wa-saya").value.trim();
+        const waNormalized = normalizePhone(waRaw);
+        const namaTambak = document.getElementById("set-nama-tambak").value.trim();
+        const namaPembeli = document.getElementById("set-nama-pembeli").value.trim();
+
+        state.settings = {
+          namaPetambak,
+          waNumber: waNormalized,
+          namaTambak,
+          namaPembeli
+        };
+
+        saveState();
+        populateSettingsInputs();
+        renderPonds();
+        updatePanenUI();
+        showToast("Pengaturan berjaya disimpan di HP");
+      };
+
+      // Initialize App
+      renderPonds();
+      renderHarianPickers();
+      renderDailyHistory();
+      populateFinanceInputs();
+      renderPanenPondSelect();
+      populatePanenInputs();
+      populateSettingsInputs();
+      checkDoAlert();
+    })();
+  </script>
+</body>
+</html>
