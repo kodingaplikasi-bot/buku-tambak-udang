@@ -2517,13 +2517,17 @@
       populateSettingsInputs();
       checkDoAlert();
     })();
-  </script>
-</body><script>
-  setInterval(function() {
-    document.querySelectorAll('a[href*="netlify"], div[class*="netlify"], [class*="powered-by"]').forEach(function(el) {
-      el.style.display = 'none';
-      el.remove();
+  <script>
+  function hapusBadge() {
+    document.querySelectorAll('*').forEach(function(el) {
+      if (el.textContent && el.textContent.trim() === 'Powered by Netlify') {
+        el.style.display = 'none';
+        if (el.parentElement) el.parentElement.style.display = 'none';
+        el.remove();
+      }
     });
-  }, 1000);
+  }
+  setInterval(hapusBadge, 500);
+  hapusBadge();
 </script>
 </html>
