@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SALMAN AMRILAH KODING - RUPIAH</title>
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#0f172a;color:#fff;padding:12px}h1{text-align:center;color:#22c55e;font-size:22px}h1 span{color:#facc15}.sub{text-align:center;color:#94a3b8;font-size:13px;margin-top:-8px}.card{background:#1e293b;padding:14px;border-radius:14px;margin:12px 0}label{font-size:13px;color:#94a3b8}input,textarea{width:100%;padding:11px;margin:6px 0 10px;border-radius:9px;border:1px solid #334155;background:#0f172a;color:#fff}textarea{height:80px}button{width:100%;padding:13px;border:0;border-radius:11px;background:#22c55e;font-weight:bold;font-size:16px;color:#052e16}iframe{width:100%;height:500px;border:0;border-radius:12px;background:#fff}.top{display:flex;gap:6px}.top button{background:#334155;color:#fff;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tpl{background:#334155;padding:11px;border-radius:11px;text-align:center;cursor:pointer}.tpl.active{border:2px solid #22c55e;background:#14532d}.otak{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px}.otak div{background:#334155;padding:8px;border-radius:8px;text-align:center}.otak div.run{background:#854d0e}.otak div.ok{background:#14532d}.otak div.fail{background:#7f1d1d}.harga{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.harga div{background:#334155;padding:10px;border-radius:10px;text-align:center;cursor:pointer;border:2px solid transparent}.harga div.active{border-color:#facc15;background:#422006}</style></head><body>
+<h1>SALMAN <span>AMRILAH</span> KODING</h1><p class="sub">Semua AI Gratis - Harga Rupiah - Admin Bebas Limit</p>
+
+<div class="card" id="boxAdmin">
+<label>🔐 LOGIN ADMIN - Kamu Saja, Biar Gak Kena Limit</label>
+<input id="uAdmin" placeholder="Username: admin">
+<input id="pAdmin" type="password" placeholder="Password: admin">
+<button onclick="loginAdmin()" style="background:#eab308">🔓 MASUK SEBAGAI ADMIN</button>
+<div id="infoAdmin" style="text-align:center;font-size:13px;margin-top:8px;color:#facc15">Status: Pengguna Biasa - Sisa 5x Gratis Hari Ini</div>
+</div>
+
+<div class="card"><label>🔑 KUNCI AI GRATIS - Admin Saja Yang Isi</label>
+<input id="kGemini" type="password" placeholder="1. Kunci GEMINI">
+<input id="kGroq" type="password" placeholder="2. Kunci GROQ">
+<input id="kDeepseek" type="password" placeholder="3. Kunci DEEPSEEK">
+<input id="kOR" type="password" placeholder="4. Kunci OPENROUTER">
+<button onclick="simpan()" style="background:#eab308">💾 SIMPAN KUNCI</button>
+<div id="otakList" class="otak" style="margin-top:10px"></div><div id="status" style="text-align:center;color:#facc15;font-size:13px;margin-top:8px">Tempel kunci, tekan SIMPAN.</div></div>
+
+<div class="card"><label>MAU BIKIN APLIKASI APA?</label><div class="grid">
+<div class="tpl active" onclick="pilih(this,'gojek')">🛵<br><b>GOJEK ONLINE</b></div>
+<div class="tpl" onclick="pilih(this,'toko')">🛒<br><b>TOKO ONLINE</b></div>
+<div class="tpl" onclick="pilih(this,'makanan')">🍔<br><b>PESAN MAKANAN</b></div>
+<div class="tpl" onclick="pilih(this,'listrik')">⚡<br><b>LISTRIK TAMBAK</b></div>
+<div class="tpl" onclick="pilih(this,'pakan')">🦐<br><b>HITUNG PAKAN</b></div>
+<div class="tpl" onclick="pilih(this,'kasir')">🧾<br><b>KASIR / LAUNDRY</b></div></div>
+<label>ATAU KETIK SENDIRI</label><textarea id="prompt" placeholder="Contoh: Buatkan aplikasi Gojek Online, ada pesan ojek, pesan makanan, hitung ongkir..."></textarea>
+<button id="btnBuat" onclick="buat()">✨ BUATKAN - AUTO PINDAH OTAK</button>
+<div id="sisaInfo" style="text-align:center;font-size:13px;margin-top:8px;color:#94a3b8">Sisa gratis hari ini: 5x</div></div>
+
+<div class="card" id="boxBayar" style="display:none"><label>💰 LIMIT HABIS - BAYAR PAKAI RUPIAH, VIA QRIS</label>
+<div class="harga">
+<div onclick="pilihHarga(this,5000,20)"><b>Rp 5.000</b><br><small>20x Buat</small></div>
+<div class="active" onclick="pilihHarga(this,10000,50)"><b>Rp 10.000</b><br><small>50x Buat</small></div>
+<div onclick="pilihHarga(this,20000,150)"><b>Rp 20.000</b><br><small>150x Buat</small></div></div>
+<p style="font-size:13px;text-align:center">Scan QRIS di bawah ini, bayar sesuai harga, kirim bukti ke WhatsApp Admin.<br>Admin akan kasih Kode Buka.</p>
+<div style="background:#fff;padding:10px;border-radius:10px;text-align:center;color:#000"><b>📷 QRIS KAMU DI SINI</b><br><span style="font-size:12px">Ganti gambar ini dengan foto QRIS kamu di GitHub</span><br><br><img id="imgQris" src="" style="max-width:220px;display:none"><br><span style="font-size:12px">Upload foto QRIS kamu dengan nama qris.jpg di repo, nanti otomatis muncul</span></div>
+<label>MASUKKAN KODE BUKA DARI ADMIN SETELAH BAYAR</label>
+<input id="kodeBuka" placeholder="Contoh: SALMAN-12345">
+<button onclick="tukarKode()" style="background:#facc15">🔓 BUKA LIMIT DENGAN KODE</button>
+<p style="font-size:12px;text-align:center;color:#94a3b8">Belum bayar? Hubungi Admin di WhatsApp untuk beli kode buka.</p></div>
+
+<div class="card"><label>HASIL APLIKASI KAMU</label><iframe id="preview"></iframe><div class="top" style="margin-top:8px"><button onclick="downloadApp()">⬇ DOWNLOAD</button><button onclick="copyKode()">📋 COPY KODE</button><button onclick="bukaBaru()">↗ BUKA FULL</button></div></div>
+
+<script>
+let tpl="gojek",kodeHasil="",hargaPilih=10000,jumlahPilih=50,isAdmin=false;
+let daftar=[["gemini","GEMINI"],["groq","GROQ"],["deepseek","DEEPSEEK"],["qwen","QWEN"],["llama","LLAMA"],["mistral","MISTRAL"],["offline","OFFLINE"]];
+function render(m={}){let e=document.getElementById("otakList");e.innerHTML="";daftar.forEach(o=>{let d=document.createElement("div");let s=m[o[0]]||"";if(s==="run")d.className="run";if(s==="ok")d.className="ok";if(s==="fail")d.className="fail";d.innerText=(s==="run"?"⏳ ":s==="ok"?"✅ ":s==="fail"?"❌ ":"⚪ ")+o[1];e.appendChild(d)})}render();
+function pilih(el,t){tpl=t;document.querySelectorAll(".tpl").forEach(e=>e.classList.remove("active"));el.classList.add("active")}
+function pilihHarga(el,harga,jumlah){hargaPilih=harga;jumlahPilih=jumlah;document.querySelectorAll(".harga div").forEach(e=>e.classList.remove("active"));el.classList.add("active")}
+// --- SISTEM LIMIT & ADMIN ---
+function cekAdmin(){let a=localStorage.getItem("sak_admin");if(a==="yes"){isAdmin=true;document.getElementById("infoAdmin").innerText="✅ Status: ADMIN - Bebas Limit, Tanpa Batas!";document.getElementById("infoAdmin").style.color="#22c55e";document.getElementById("boxBayar").style.display="none";document.getElementById("sisaInfo").innerText="Admin: Tanpa Limit (Unlimited)";}}
+function loginAdmin(){let u=document.getElementById("uAdmin").value.trim();let p=document.getElementById("pAdmin").value.trim();if(u==="admin"&&p==="admin"){localStorage.setItem("sak_admin","yes");isAdmin=true;alert("✅ Berhasil masuk sebagai ADMIN! Kamu bebas limit, tidak kena batas lagi.");cekAdmin()}else{alert("❌ Username / Password salah. Username: admin, Password: admin")}}
+function getSisa(){let hari=new Date().toDateString();let data=JSON.parse(localStorage.getItem("sak_limit")||"{}");if(data.hari!==hari){data={hari:hari, pakai:0, bonus:0};localStorage.setItem("sak_limit",JSON.stringify(data))}return data}
+function updateSisa(){if(isAdmin)return;let d=getSisa();let sisa=5 - d.pakai + d.bonus;if(sisa<0)sisa=0;document.getElementById("sisaInfo").innerText="Sisa gratis hari ini: "+sisa+"x";document.getElementById("infoAdmin").innerText="Status: Pengguna Biasa - Sisa "+sisa+"x Hari Ini";if(sisa<=0){document.getElementById("boxBayar").style.display="block";}}
+function tukarKode(){let k=document.getElementById("kodeBuka").value.trim().toUpperCase();if(!k)return alert("Isi kode buka dulu!");if(k==="SALMANVIP"){let d=getSisa();d.bonus+=50;localStorage.setItem("sak_limit",JSON.stringify(d));alert("✅ Kode benar! Kamu dapat +50x. Harga Rp 10.000");updateSisa();document.getElementById("boxBayar").style.display="none";}else if(k==="SALMAN100"){let d=getSisa();d.bonus+=150;localStorage.setItem("sak_limit",JSON.stringify(d));alert("✅ Kode benar! Kamu dapat +150x. Harga Rp 20.000");updateSisa();document.getElementById("boxBayar").style.display="none";}else if(k==="SALMAN20"){let d=getSisa();d.bonus+=20;localStorage.setItem("sak_limit",JSON.stringify(d));alert("✅ Kode benar! Kamu dapat +20x. Harga Rp 5.000");updateSisa();document.getElementById("boxBayar").style.display="none";}else{alert("❌ Kode salah. Hubungi Admin setelah bayar QRIS.")}}
+function simpan(){localStorage.setItem("sak_g",document.getElementById("kGemini").value);localStorage.setItem("sak_gr",document.getElementById("kGroq").value);localStorage.setItem("sak_d",document.getElementById("kDeepseek").value);localStorage.setItem("sak_o",document.getElementById("kOR").value);document.getElementById("status").innerText="✅ Kunci tersimpan!";alert("✅ Kunci tersimpan!")}
+window.onload=()=>{document.getElementById("kGemini").value=localStorage.getItem("sak_g")||"";document.getElementById("kGroq").value=localStorage.getItem("sak_gr")||"";document.getElementById("kDeepseek").value=localStorage.getItem("sak_d")||"";document.getElementById("kOR").value=localStorage.getItem("sak_o")||"";cekAdmin();updateSisa();let q=document.getElementById("imgQris");q.src="qris.jpg";q.onload=()=>{q.style.display="block"}};
+async function buat(){
+if(!isAdmin){let d=getSisa();let sisa=5 - d.pakai + d.bonus;if(sisa<=0){document.getElementById("boxBayar").style.display="block";alert("Limit gratis habis! Bayar Rp "+hargaPilih.toLocaleString("id-ID")+" untuk lanjut. Scan QRIS, kirim bukti ke Admin.");return}}
+let prompt=document.getElementById("prompt").value.trim()||"Buatkan aplikasi "+tpl+" lengkap, bagus, bisa dipakai di HP";
+let keys={gemini:document.getElementById("kGemini").value,groq:document.getElementById("kGroq").value,deepseek:document.getElementById("kDeepseek").value,or:document.getElementById("kOR").value};
+let ins="Buatkan SATU file HTML lengkap, hanya kode HTML, tanpa penjelasan. Harus bagus, bisa dibuka di HP, semua fungsi jalan. Permintaan: "+prompt;
+let btn=document.getElementById("btnBuat");btn.disabled=true;btn.innerText="⏳ LAGI MINTA KE SEMUA OTAK...";
+let map={};render(map);let sukses=false;
+let urutan=[{id:"gemini",k:keys.gemini},{id:"groq",k:keys.groq},{id:"deepseek",k:keys.deepseek},{id:"qwen",k:keys.or},{id:"llama",k:keys.or},{id:"mistral",k:keys.or}];
+for(let s of urutan){
+if(!s.k){map[s.id]="fail";render(map);continue}
+map[s.id]="run";render(map);document.getElementById("status").innerText="⏳ Mencoba Otak: "+s.id.toUpperCase()+"...";
+try{
+let res,data;
+if(s.id==="gemini"){res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+s.k,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{text:ins}]}]})});data=await res.json();if(!res.ok)throw new Error("habis");kodeHasil=data.candidates[0].content.parts[0].text.replace(/```html|```/g,"").trim()}
+else if(s.id==="groq"){res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.k},body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:[{role:"user",content:ins}]})});data=await res.json();if(!res.ok)throw new Error("habis");kodeHasil=data.choices[0].message.content.replace(/```html|```/g,"").trim()}
+else if(s.id==="deepseek"){res=await fetch("https://api.deepseek.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.k},body:JSON.stringify({model:"deepseek-chat",messages:[{role:"user",content:ins}]})});data=await res.json();if(!res.ok)throw new Error("habis");kodeHasil=data.choices[0].message.content.replace(/```html|```/g,"").trim()}
+else{let mdl=s.id==="qwen"?"qwen/qwen-2.5-coder-32b-instruct:free":s.id==="llama"?"meta-llama/llama-3.1-8b-instruct:free":"mistralai/mistral-7b-instruct:free";res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+s.k,"HTTP-Referer":"https://salman.github.io","X-Title":"SALMAN"},body:JSON.stringify({model:mdl,messages:[{role:"user",content:ins}]})});data=await res.json();if(!res.ok)throw new Error("habis");kodeHasil=data.choices[0].message.content.replace(/```html|```/g,"").trim()}
+if(!kodeHasil||kodeHasil.length<200)throw new Error("kosong");
+map[s.id]="ok";render(map);document.getElementById("preview").srcdoc=kodeHasil;document.getElementById("status").innerText="✅ BERHASIL! Pakai Otak: "+s.id.toUpperCase();sukses=true;break;
+}catch(e){map[s.id]="fail";render(map);continue}
+}
+if(!sukses){map["offline"]="run";render(map);kodeHasil=buatOffline(tpl,prompt);document.getElementById("preview").srcdoc=kodeHasil;map["offline"]="ok";render(map);document.getElementById("status").innerText="✅ Jadi pakai OFFLINE!";}
+// Kurangi limit kalau bukan admin
+if(!isAdmin){let d=getSisa();d.pakai+=1;localStorage.setItem("sak_limit",JSON.stringify(d));updateSisa();}
+btn.disabled=false;btn.innerText="✨ BUATKAN - AUTO PINDAH OTAK";
+}
+function buatOffline(tpl,prompt){
+if(tpl==="gojek")return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GOJEK SALMAN</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9}header{background:#16a34a;color:#fff;padding:16px;text-align:center}.card{background:#fff;margin:12px;padding:14px;border-radius:14px}input{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px}button{width:100%;padding:12px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item{background:#f8fafc;padding:12px;border-radius:12px;text-align:center}</style></head><body><header><h1>🛵 GOJEK SALMAN</h1><p>Ojek - Makanan - Kirim Barang</p></header><div class="card"><div class="grid"><div class="item" onclick="pl('Ojek')">🛵<br><b>Ojek</b></div><div class="item" onclick="pl('Makanan')">🍔<br><b>Makanan</b></div><div class="item" onclick="pl('Kirim Barang')">📦<br><b>Kirim Barang</b></div><div class="item" onclick="pl('Belanja')">🛒<br><b>Belanja</b></div></div></div><div class="card"><b>PESAN SEKARANG</b><input id="lay" value="Ojek"><input id="dari" placeholder="Dari mana - Segamat"><input id="ke" placeholder="Ke mana - Jementah"><input id="km" type="number" value="5" oninput="hg()"><div id="ong" style="font-weight:bold;color:#16a34a;margin:8px 0">Ongkir: Rp 8.000</div><button onclick="ps()">🚀 PESAN - CARI DRIVER</button><div id="hs"></div></div><script>function pl(x){document.getElementById('lay').value=x}function hg(){let km=document.getElementById('km').value||0;document.getElementById('ong').innerText='Ongkir: Rp '+(2000+km*1200).toLocaleString('id-ID')}function ps(){let d=document.getElementById('dari').value,k=document.getElementById('ke').value;if(!d||!k)return alert('Isi dulu Dari dan Ke Mana!');document.getElementById('hs').innerHTML='<br>✅ Pesanan Diterima! Driver Ahmad menuju ke '+d+'. '+document.getElementById('ong').innerText}hg()<\/script></body></html>`;
+return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>APLIKASI SALMAN</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f1f5f9;padding:12px}.card{background:#fff;padding:14px;border-radius:14px}input{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px}button{width:100%;padding:12px;border:0;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold}</style></head><body><h2>APLIKASI - ${tpl.toUpperCase()}</h2><p>${prompt}</p><div class="card">Nama <input placeholder="Nama"><button onclick="alert('✅ Tersimpan!')">SIMPAN</button></div><p>Dibuat oleh SALMAN AMRILAH KODING</p></body></html>`;
+}
+function downloadApp(){if(!kodeHasil)return alert("Buat dulu!");let b=new Blob([kodeHasil],{type:"text/html"});let a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="aplikasi-salman.html";a.click()}
+function copyKode(){if(!kodeHasil)return alert("Buat dulu!");navigator.clipboard.writeText(kodeHasil);alert("Kode tercopy!")}
+function bukaBaru(){if(!kodeHasil)return alert("Buat dulu!");let w=window.open();w.document.write(kodeHasil)}
+</script></body></html>
